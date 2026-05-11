@@ -1,0 +1,52 @@
+<div class="home-container">
+  <!-- Page Title -->
+  <div class="page-header">
+    <h1 class="page-title">Latest News</h1>
+    <p class="page-subtitle">Your financial news feed</p>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-container">
+    <button class="tab-btn" [class.active]="selectedTab === 'latest'" (click)="selectTab('latest')">
+      LATEST
+    </button>
+    <button class="tab-btn" [class.active]="selectedTab === 'trending'" (click)="selectTab('trending')">
+      TRENDING
+    </button>
+    <button class="tab-btn" [class.active]="selectedTab === 'crypto'" (click)="selectTab('crypto')">
+      CRYPTO
+    </button>
+    <button class="tab-btn" [class.active]="selectedTab === 'cached'" (click)="selectTab('cached')">
+      CACHED
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search news..."
+      [(ngModel)]="searchQuery"
+    />
+    <button class="search-btn" (click)="search()">🔄</button>
+  </div>
+
+  <!-- News Feed -->
+  <div class="news-feed">
+    <article class="news-card" *ngFor="let article of newsList">
+      <div class="news-image">
+        <img [src]="article.image" [alt]="article.title" />
+      </div>
+      <div class="news-content">
+        <div class="news-source">{{ article.source }}</div>
+        <h3 class="news-title">{{ article.title }}</h3>
+        <p class="news-description">{{ article.description }}</p>
+        <div class="news-meta">
+          <span class="news-category">{{ article.category }}</span>
+          <span class="news-date">{{ article.date }}</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

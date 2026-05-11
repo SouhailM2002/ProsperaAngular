@@ -1,0 +1,8 @@
+.assets-container {
+  min-height: calc(100vh - 65px);
+}
+@media (max-width: 768px) {
+  .assets-container {
+    min-height: calc(100vh - 60px);
+  }
+}

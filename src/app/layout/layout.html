@@ -1,0 +1,58 @@
+<div class="app-container">
+  <!-- Sidebar -->
+  <div class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-text">P</span>
+        <span class="logo-dot">.</span>
+      </div>
+      <h2>Prospera</h2>
+      <button class="close-sidebar" (click)="closeSidebar()">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item" (click)="navigateTo('/home'); $event.preventDefault()">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item" (click)="navigateTo('/coaching'); $event.preventDefault()">
+        <span class="nav-icon">📚</span>
+        <span>Coaching</span>
+      </a>
+      <a href="#" class="nav-item" (click)="navigateTo('/assets'); $event.preventDefault()">
+        <span class="nav-icon">💼</span>
+        <span>Assets</span>
+      </a>
+      <a href="#" class="nav-item" (click)="navigateTo('/recommendations'); $event.preventDefault()">
+        <span class="nav-icon">⭐</span>
+        <span>Recommendations</span>
+      </a>
+      <a href="#" class="nav-item" (click)="navigateTo('/profile'); $event.preventDefault()">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      <span class="nav-icon">🚪</span>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay" *ngIf="sidebarOpen" (click)="closeSidebar()"></div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <div class="header">
+      <button class="menu-btn" (click)="toggleSidebar()">☰</button>
+      <h1 class="header-title">Prospera</h1>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

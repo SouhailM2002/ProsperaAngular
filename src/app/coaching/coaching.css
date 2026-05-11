@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: calc(100vh - 65px);
+  background-color: #fdfdfc; /* Very light, warm off-white */
+}
+
+@media (max-width: 768px) {
+  :host {
+    min-height: calc(100vh - 60px);
+  }
+}
+
+.journey-container {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.journey-header {
+  margin-bottom: 24px;
+}
+
+.header-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Progress Section */
+.progress-section {
+  background-color: #faf9f5;
+  padding: 24px;
+  border-radius: 4px;
+  margin-bottom: 32px;
+}
+
+.progress-content {
+  margin-bottom: 20px;
+}
+
+.progress-text-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progress-percentage {
+  font-size: 42px;
+  font-weight: 700;
+  color: #cba135; /* Gold */
+  line-height: 1;
+}
+
+.progress-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.tasks-label {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e5e5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #cba135; /* Gold */
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Stats Row */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  margin-bottom: 48px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.stat-green {
+  color: #22c55e;
+}
+
+.stat-black {
+  color: #1a1a1a;
+}
+
+.stat-gold {
+  color: #cba135;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* Sections */
+.section-container {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #9ca3af;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+}

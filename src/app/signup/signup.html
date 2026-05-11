@@ -1,0 +1,112 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <!-- Back Button -->
+    <button type="button" class="back-button" (click)="goBack()">
+      <span class="back-arrow">←</span>
+    </button>
+
+    <!-- Logo and Title Section -->
+    <div class="header-section">
+      <div class="logo">
+        <span class="logo-text">P</span>
+        <span class="logo-dot">.</span>
+      </div>
+      <h1 class="app-title">Prospera</h1>
+      <p class="app-subtitle">Your AI Money Agent</p>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h2 class="welcome-title">Create Account</h2>
+      <p class="welcome-subtitle">Start your financial journey</p>
+    </div>
+
+    <!-- Form Section -->
+    <form (ngSubmit)="createAccount()" class="signup-form">
+      <!-- Full Name Input -->
+      <div class="form-group">
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Full name"
+          [(ngModel)]="fullName"
+          name="fullName"
+          required
+        />
+        <span class="input-icon">👤</span>
+      </div>
+
+      <!-- Email Input -->
+      <div class="form-group">
+        <input
+          type="email"
+          class="form-input"
+          placeholder="Email address"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+        <span class="input-icon email-icon">✉</span>
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group">
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          class="form-input"
+          placeholder="Password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="togglePasswordVisibility()"
+        >
+          <span class="eye-icon">{{ showPassword() ? '👁️' : '👁️‍🗨️' }}</span>
+        </button>
+        <span class="input-icon">🔒</span>
+      </div>
+
+      <!-- Confirm Password Input -->
+      <div class="form-group">
+        <input
+          [type]="showConfirmPassword() ? 'text' : 'password'"
+          class="form-input"
+          placeholder="Confirm password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          required
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="toggleConfirmPasswordVisibility()"
+        >
+          <span class="eye-icon">{{ showConfirmPassword() ? '👁️' : '👁️‍🗨️' }}</span>
+        </button>
+        <span class="input-icon">🔒</span>
+      </div>
+
+      <!-- Create Account Button -->
+      <button type="submit" class="create-account-button">
+        CREATE ACCOUNT
+      </button>
+    </form>
+
+    <!-- Terms Section -->
+    <p class="terms-text">
+      By signing up you agree to our
+      <a routerLink="/terms-privacy" class="terms-link">Terms & Privacy Policy</a>
+    </p>
+
+    <!-- Sign In Prompt -->
+    <p class="signin-prompt">
+      Already have an account?
+      <a href="#" class="signin-link" (click)="signIn(); $event.preventDefault()">
+        Sign In
+      </a>
+    </p>
+  </div>
+</div>

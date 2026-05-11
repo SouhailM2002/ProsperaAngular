@@ -1,0 +1,48 @@
+<div class="journey-container">
+  
+  <div class="journey-header">
+    <h1 class="header-title">Financial Journey</h1>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-content">
+      <div class="progress-text-group">
+        <div class="progress-percentage">{{ progressPercentage }}%</div>
+        <div class="progress-details">
+          <div class="tasks-count">{{ completedTasks }}/{{ totalTasks }} tasks</div>
+          <div class="tasks-label">completed</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" [style.width.%]="progressPercentage"></div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-value stat-green">{{ doneStats }}</div>
+      <div class="stat-label">Done</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value stat-black">{{ pendingStats }}</div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value stat-gold">{{ milestoneStats }}</div>
+      <div class="stat-label">Milestones</div>
+    </div>
+  </div>
+
+  <div class="section-container">
+    <h3 class="section-title">YOUR PATH</h3>
+    <!-- Empty space as per design -->
+  </div>
+
+  <div class="section-container">
+    <h3 class="section-title">DAILY TASKS</h3>
+    <!-- Empty space as per design -->
+  </div>
+
+</div>

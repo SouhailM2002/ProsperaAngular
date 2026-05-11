@@ -1,0 +1,112 @@
+<div class="profile-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Profile</h1>
+    <p class="page-subtitle">Manage your account and preferences</p>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <!-- Avatar Section -->
+    <div class="avatar-section">
+      <div class="avatar">{{ profileData.avatar }}</div>
+      <div class="user-info">
+        <h2 class="user-name">{{ profileData.fullName }}</h2>
+        <p class="user-email">{{ profileData.email }}</p>
+        <p class="member-since">Member since {{ profileData.joinDate }}</p>
+      </div>
+      <button class="edit-btn" (click)="toggleEdit()">
+        {{ isEditing() ? '✕' : '✏️' }}
+      </button>
+    </div>
+
+    <!-- Profile Details Section -->
+    <div class="details-section">
+      <h3 class="section-title">Personal Information</h3>
+
+      <!-- Full Name -->
+      <div class="detail-item">
+        <label class="detail-label">Full Name</label>
+        <div *ngIf="!isEditing()" class="detail-value">{{ profileData.fullName }}</div>
+        <input
+          *ngIf="isEditing()"
+          type="text"
+          class="detail-input"
+          [(ngModel)]="editedData.fullName"
+        />
+      </div>
+
+      <!-- Email -->
+      <div class="detail-item">
+        <label class="detail-label">Email Address</label>
+        <div *ngIf="!isEditing()" class="detail-value">{{ profileData.email }}</div>
+        <input
+          *ngIf="isEditing()"
+          type="email"
+          class="detail-input"
+          [(ngModel)]="editedData.email"
+        />
+      </div>
+
+      <!-- Phone -->
+      <div class="detail-item">
+        <label class="detail-label">Phone Number</label>
+        <div *ngIf="!isEditing()" class="detail-value">{{ profileData.phone }}</div>
+        <input
+          *ngIf="isEditing()"
+          type="tel"
+          class="detail-input"
+          [(ngModel)]="editedData.phone"
+        />
+      </div>
+
+      <!-- Location -->
+      <div class="detail-item">
+        <label class="detail-label">Location</label>
+        <div *ngIf="!isEditing()" class="detail-value">{{ profileData.location }}</div>
+        <input
+          *ngIf="isEditing()"
+          type="text"
+          class="detail-input"
+          [(ngModel)]="editedData.location"
+        />
+      </div>
+
+      <!-- Save Button -->
+      <button
+        *ngIf="isEditing()"
+        class="save-btn"
+        (click)="saveProfile()"
+      >
+        Save Changes
+      </button>
+    </div>
+  </div>
+
+  <!-- Account Settings -->
+  <div class="settings-card">
+    <h3 class="section-title">Account Settings</h3>
+    <div class="settings-list">
+      <div class="setting-item" *ngFor="let setting of accountSettings; let i = index">
+        <div class="setting-info">
+          <label class="setting-label">{{ setting.label }}</label>
+        </div>
+        <button
+          class="toggle-switch"
+          [class.enabled]="setting.enabled"
+          (click)="toggleSetting(i)"
+        >
+          <span class="toggle-circle"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danger Zone -->
+  <div class="danger-card">
+    <h3 class="section-title">Danger Zone</h3>
+    <button class="logout-btn" (click)="logout()">
+      🚪 Logout
+    </button>
+  </div>
+</div>
